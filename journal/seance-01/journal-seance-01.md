@@ -35,7 +35,7 @@ Une ligne par étape, remplie pendant le travail.
 | 21h15 | 1 | Completer les trous dans liste.html et ajout de 3 equipements| Validateur W3C indisponinle | à refaire plus tard |
 | 21h40 | 2 | Completer les trous dans fromulaire.html, ajout equipemets, test validation, et focus des labels |  |  |
 | 21:55  | 3 | Ajout de bootstrap : navbar, main, tableau, footer | Difficulté à se repérer dans la doc, utilisation doc faux, active est sans effet| placer les liens dans navbar-nav |
-|  | 4 |  |  |  |
+| 23h25 | 4 | tests et captures, ajout de table-responsive | le tableau dépassait a l'ecran | utilisation de table-responsive |
 |  | 5 |  |  |  |
 |  | 6 |  |  |  |
 
@@ -51,7 +51,7 @@ Une ligne par étape, remplie pendant le travail.
 
 **Partie 4 : à quelle largeur la navigation se replie-t-elle ? Quelle classe commande ce seuil ?**
 
-> Réponse :
+> Réponse : a partir de 992 px, c'est navbar-expand-lg (large) qui commande ce seuil
 
 ---
 
@@ -88,6 +88,16 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 - **Réponse rejetée ou modifiée**, avec la raison :  utilisation de fw-bold, non retenue car l'effet par defaut suffit
 - **Vérification effectuée** (documentation, test dans le navigateur, validateur) :  test dans le navigateur, le lien actif apparaît plus foncé que l'autre
 - **Apprentissage** (une phrase, avec vos mots) : une classe Bootstrap comme active ne marche que si la structure HTML autour est respectee (navbar-nav > nav-link).
+
+### Échange n° 4
+
+- **Partie / niveau** :  Partie 4, niveau 2
+- **Essai seul avant le prompt** (durée, résultat) : environ 5 min, ajout de `table-responsive`, la colonne Action reste coupée à 360 px
+- **Prompt envoyé** : « c'est encore coupé » (avec capture à 360 px)
+- **Réponse retenue** (résumé) :  c'est un comportement normal : le tableau ne déborde plus de la page, il défile horizontalement 
+- **Réponse rejetée ou modifiée**, avec la raison :  cacher une colonne  sur mobile (`d-none d-md-table-cell`), non retenu pour garder toutes les informations
+- **Vérification effectuée** (documentation, test dans le navigateur, validateur) :  test en mode mobile à 360 px, le tableau défile sans que la page bouge
+- **Apprentissage** (une phrase, avec vos mots) : il faut prevoir comment le tableau s'affiche sur un petit ecran
 
 
 
