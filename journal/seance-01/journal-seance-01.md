@@ -5,7 +5,7 @@
 | **Numéro ETU** | ETU003556 |
 | **Nom et prénom** | RABEZANDRINA Soary Mbolatiana Rahamefy |
 | **Date** | 21/12/2026 |
-| **Durée réelle** |  |
+| **Durée réelle** | 4h |
 | **Dépôt public** | https://github.com/soaryyyyy/remise-a-niveau-ETU003556 |
 | **Chemin de ce journal** | `journal/seance-01/journal-seance-01.md` |
 | **Dernier commit** |  |
@@ -37,7 +37,7 @@ Une ligne par étape, remplie pendant le travail.
 | 21:55  | 3 | Ajout de bootstrap : navbar, main, tableau, footer | Difficulté à se repérer dans la doc, utilisation doc faux, active est sans effet| placer les liens dans navbar-nav |
 | 23h25 | 4 | tests et captures, ajout de table-responsive | le tableau dépassait a l'ecran | utilisation de table-responsive |
 | 23h40 | 5 | Création de detail.html | disponible lasa teo ambany titre  | Ajout de d-flex justify-content-between align-items-center |
-|  | 6 |  |  |  |
+| 00h05 | 6 | Defi A : bouton dans la navbar qui bascule data-bs-theme entre light et dark en JavaScript | Script mis dans la balise script de Bootstrap (jamais exécuté) | Script dans une balise séparée |
 
 ### Questions posées par le TP
 
@@ -99,9 +99,16 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 - **Vérification effectuée** (documentation, test dans le navigateur, validateur) :  test en mode mobile à 360 px, le tableau défile sans que la page bouge
 - **Apprentissage** (une phrase, avec vos mots) : il faut prevoir comment le tableau s'affiche sur un petit ecran
 
+### Échange n° 5
 
+- **Partie / niveau** :  Partie 6, niveau 3 (defi A)
+- **Essai seul avant le prompt** (durée, résultat) : environ 5 min, script écrit à l'intérieur de la balise: le bouton ne faisait rien
+- **Prompt envoyé** : pourquoi le bouton n a aucun effet. envoie du bouton + script
+- **Réponse retenue** (résumé) :  quand une balise script a un src, son contenu est ignoré ; il faut une deuxième balise script séparée pour mon code
+- **Réponse rejetée ou modifiée**, avec la raison :  
+- **Vérification effectuée** (documentation, test dans le navigateur, validateur) :  script déplacé dans sa propre balise, le clic sur le bouton déclenche bien l'action
+- **Apprentissage** (une phrase, avec vos mots) : une balise script ne peut pas à la fois charger un fichier externe et contenir du code
 
-*(Dupliquez le bloc autant de fois que nécessaire.)*
 
 ---
 
@@ -115,10 +122,10 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 
 ## 5\. Défi de niveau 3 (si réalisé)
 
-- **Défi choisi** (A, B, C ou D) :  
-- **Démarche suivie** :  
-- **Résultat** (captures dans `journal/seance-01/captures/`) :  
-- **Limites constatées** :
+- **Défi choisi** (A, B, C ou D) :  A
+- **Démarche suivie** :  test manuel de data-bs-theme="dark" sur la balise html , puis ajout d'un bouton dans la navbar et d'un script qui bascule l'attribut entre light et dark au clic
+- **Résultat** (captures dans `journal/seance-01/captures/`) :  Defi-A-1.png, Defi-A-2.png
+- **Limites constatées** : le thème revient en clair à chaque rechargement ou changement de page (pas de sauvegarde) ; reecriture du script dans chaque page
 
 Pour le défi C (Tailwind), complétez la comparaison :
 
@@ -134,36 +141,40 @@ Pour le défi C (Tailwind), complétez la comparaison :
 ## 6\. Auto-évaluation finale (sans IA, de mémoire)
 
 **1\. Quatre balises sémantiques de structure et leur rôle**
-
+header : pour l'en tete, nav : pour les menu (navigation entre plusieurs pages), main : pour le contenu et footer pour les bas de page
 **2\. Pourquoi associer `label` et champ avec `for` et `id` ?**
+le for du label et l'id du champ doivent avoir la même valeur pour les relier. Il sert pour la lecture automatique de l'ecran (ex pour un aveugle)
 
 **3\. Effet de `col-md-6` à 500 px, puis à 900 px**
+a 500, l ecran est plus petit que md donc col-md-6 n a aucun effet
+par contre a 900 chaque colonne prend la moitie de la colonne car col-md-6 veut dire prendre 6 des 12 colonnes 
 
 **4\. Différence entre `container` et `container-fluid`**
-
+container centre le contenu avec une largeur maximale et container-fluid prend toute la largeur de l'écran.
 **5\. Priorité entre `style.css` et Bootstrap pour une même propriété**
 
 **6\. Intérêt et coût d'un framework CSS**
+Rapide car beaucoup d'option dispo, coherence de style entre les pages, COUT : moins de personnalisation, necessite d'apprendre les differentes classes, rend le projet lourd
 
 ---
 
 ## 7\. Bilan
 
-- **Une notion maintenant claire** :  
-- **Une notion encore floue** :  
-- **Une ligne de code que je ne saurais pas expliquer** (fichier, ligne) :  
-- **Part du travail assistée par l'IA** (estimation en %) :  
+- **Une notion maintenant claire** :  la structure de la navbar Bootstrap
+- **Une notion encore floue** :  la priorité CSS entre style.css et Bootstrap
+- **Une ligne de code que je ne saurais pas expliquer** (fichier, ligne) : liste.html, bouton ☰ de la navbar : les attributs aria-controls et aria-expanded
+- **Part du travail assistée par l'IA** (estimation en %) :  35%
 - **Question à poser en début de séance 2** :
 
 ### Niveau perçu après la séance
 
 | Compétence | 1 | 2 | 3 | 4 |
 | :---- | :---- | :---- | :---- | :---- |
-| Structure d'une page HTML | ☐ | ☐ | ☐ | ☐ |
-| Formulaire HTML | ☐ | ☐ | ☐ | ☐ |
-| CSS (sélecteurs, boîte, priorité) | ☐ | ☐ | ☐ | ☐ |
-| Grille Bootstrap | ☐ | ☐ | ☐ | ☐ |
-| Tests responsive | ☐ | ☐ | ☐ | ☐ |
+| Structure d'une page HTML | ☐ | ☐ | ☒ | ☐ |
+| Formulaire HTML | ☐ | ☐ | ☐ | ☒ |
+| CSS (sélecteurs, boîte, priorité) | ☐ | ☒ | ☐ | ☐ |
+| Grille Bootstrap | ☐ | ☐ | ☒ | ☐ |
+| Tests responsive | ☐ | ☐ | ☒ | ☐ |
 
 ---
 
