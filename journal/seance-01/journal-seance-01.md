@@ -36,7 +36,7 @@ Une ligne par étape, remplie pendant le travail.
 | 21h40 | 2 | Completer les trous dans fromulaire.html, ajout equipemets, test validation, et focus des labels |  |  |
 | 21:55  | 3 | Ajout de bootstrap : navbar, main, tableau, footer | Difficulté à se repérer dans la doc, utilisation doc faux, active est sans effet| placer les liens dans navbar-nav |
 | 23h25 | 4 | tests et captures, ajout de table-responsive | le tableau dépassait a l'ecran | utilisation de table-responsive |
-|  | 5 |  |  |  |
+| 23h40 | 5 | Création de detail.html | disponible lasa teo ambany titre  | Ajout de d-flex justify-content-between align-items-center |
 |  | 6 |  |  |  |
 
 ### Questions posées par le TP
