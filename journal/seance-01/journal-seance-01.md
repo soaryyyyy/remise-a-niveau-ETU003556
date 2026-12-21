@@ -33,7 +33,7 @@ Une ligne par étape, remplie pendant le travail.
 | Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
 | :---- | :---- | :---- | :---- | :---- |
 | 21h15 | 1 | Completer les trous dans liste.html et ajout de 3 equipements| Validateur W3C indisponinle | à refaire plus tard |
-|  | 2 |  |  |  |
+| 21h40 | 2 | Completer les trous dans fromulaire.html, ajout equipemets, test validation, et focus des labels |  |  |
 |  | 3 |  |  |  |
 |  | 4 |  |  |  |
 |  | 5 |  |  |  |
