@@ -34,7 +34,7 @@ Une ligne par étape, remplie pendant le travail.
 | :---- | :---- | :---- | :---- | :---- |
 | 21h15 | 1 | Completer les trous dans liste.html et ajout de 3 equipements| Validateur W3C indisponinle | à refaire plus tard |
 | 21h40 | 2 | Completer les trous dans fromulaire.html, ajout equipemets, test validation, et focus des labels |  |  |
-|  | 3 |  |  |  |
+| 21:55  | 3 | Ajout de bootstrap : navbar, main, tableau, footer | Difficulté à se repérer dans la doc, utilisation doc faux, active est sans effet| placer les liens dans navbar-nav |
 |  | 4 |  |  |  |
 |  | 5 |  |  |  |
 |  | 6 |  |  |  |
@@ -61,23 +61,35 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 
 ### Échange n° 1
 
-- **Partie / niveau** :  
-- **Essai seul avant le prompt** (durée, résultat) :  
-- **Prompt envoyé** :  
-- **Réponse retenue** (résumé) :  
-- **Réponse rejetée ou modifiée**, avec la raison :  
-- **Vérification effectuée** (documentation, test dans le navigateur, validateur) :  
-- **Apprentissage** (une phrase, avec vos mots) :
+- **Partie / niveau** : Partie 1, niveau 1
+- **Essai seul avant le prompt** : quelques minutes, validator.w3.org renvoie « 503 Service Unavailable »
+- **Prompt envoyé** :  « 503 Service Unavailable »
+- **Réponse retenue** : le site est en panne, possibilite de verifier en local ou via autre site
+- **Réponse rejetée ou modifiée** : validator.nu propose comme alternative, mais il est aussi en panne
+- **Vérification effectuée** :  validation à refaire quand le site W3C remarche
+- **Apprentissage** : il faut prevoir une solution locale ou revalider plus tard
 
 ### Échange n° 2
 
-- **Partie / niveau** :  
-- **Essai seul avant le prompt** :  
-- **Prompt envoyé** :  
-- **Réponse retenue** :  
-- **Réponse rejetée ou modifiée** :  
-- **Vérification effectuée** :  
-- **Apprentissage** :
+- **Partie / niveau** :  Partie 3, niveau 2
+- **Essai seul avant le prompt** :  environ 5 min, navbar ecrite avec les classes de la doc (md:navbar-expand, bg-1), aucun effet sur la page
+- **Prompt envoyé** :  pourquoi ca n'a aucun effet alors que le doc contient cela 
+- **Réponse retenue** :  j'étais sur la doc Bootstrap v6, alors que le TP utilise la version 5.3.3 ; il faut changer la version de la doc
+- **Réponse rejetée ou modifiée** :  aucune
+- **Vérification effectuée** :  les nouvelles class fonctionnent
+- **Apprentissage** : verifier la version de la documentation
+
+### Échange n° 3
+
+- **Partie / niveau** :  Partie 3, niveau 2
+- **Essai seul avant le prompt** (durée, résultat) : environ 10 min, active ajouté sur le lien mais aucune différence visible 
+- **Prompt envoyé** :  pourquoi je ne voit pas de difference la page ?
+- **Réponse retenue** (résumé) :  active n'a effet que si le lien a nav-link et qu'il se trouve dans une div navbar-nav
+- **Réponse rejetée ou modifiée**, avec la raison :  utilisation de fw-bold, non retenue car l'effet par defaut suffit
+- **Vérification effectuée** (documentation, test dans le navigateur, validateur) :  test dans le navigateur, le lien actif apparaît plus foncé que l'autre
+- **Apprentissage** (une phrase, avec vos mots) : une classe Bootstrap comme active ne marche que si la structure HTML autour est respectee (navbar-nav > nav-link).
+
+
 
 *(Dupliquez le bloc autant de fois que nécessaire.)*
 
