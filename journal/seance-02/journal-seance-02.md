@@ -37,7 +37,7 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 | 15h50 | 4 |  équipement et historique lus en base | incoherence dans les param | reverification des param |
 | 16h36 | 5 | creation de header.php et footer.php, titre et lien actif variables | code de liste copie en double dans les autres pages | un seul bloc php par page puis require header et footer |
 | 19h50 | 6 | ajout recherche dans liste, injection, faille xss |  |  |
-|  | 7 |  |  |  |
+| 20h10 | 7 | défi D : tableau de bord sur index.php avec une seule requête GROUP BY, une carte par état|  |  |
 
 ### Questions posées par le TP
 
@@ -175,10 +175,10 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 
 ## 7\. Défi de niveau 3 (si réalisé)
 
-- **Défi choisi** (A, B, C ou D) :  
-- **Démarche suivie** :  
-- **Résultat** (captures dans `journal/seance-02/captures/`) :  
-- **Limites constatées** :
+- **Défi choisi** (A, B, C ou D) : D
+- **Démarche suivie** : une seule requête `SELECT etat, COUNT(*) AS nb FROM equipements GROUP BY etat` dans index.php, puis une carte Bootstrap par état avec la même couleur que les badges de la liste
+- **Résultat** (captures dans `journal/seance-02/captures/`) : tableau-de-bord.png
+- **Limites constatées** : un état sans aucun équipement n'apparaît pas (pas de carte à 0) ; les couleurs sont écrites en double dans liste.php, detail.php et index.php
 
 ---
 
