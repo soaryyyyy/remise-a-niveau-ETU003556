@@ -35,7 +35,7 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 | 10h25 | 2 | liste.php, ajout des couleurs selon etat, message si liste vide |  badge mis sur le td | mettre dans un span |
 | 14h10 | 3 | formulaire.php : liste des équipements disponibles depuis la base, présélection via ?equipement=, validation côté serveur, valeurs conservées en cas d'erreur, transaction INSERT + UPDATE, redirection vers liste.php | erreurs non affichées ($erreur au lieu de $erreurs[]) | ajout dans le tableau avec $erreurs[] = ...  |
 | 15h50 | 4 |  équipement et historique lus en base | incoherence dans les param | reverification des param |
-|  | 5 |  |  |  |
+| 16h36 | 5 | creation de header.php et footer.php, titre et lien actif variables | code de liste copie en double dans les autres pages | un seul bloc php par page puis require header et footer |
 |  | 6 |  |  |  |
 |  | 7 |  |  |  |
 
@@ -55,7 +55,7 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 **Partie 5 : combien de lignes étaient identiques entre vos pages avant la factorisation ? Quelle différence entre `include` et `require` ? Qu'y a-t-il de fragile dans le partage de variables entre fichiers ?**
 
-> Réponse :
+> Réponse : avant 50 lignes étaient identiques dans chaque page (head, navigation, footer, scripts), soit environ 200 lignes en double sur les 4 pages. si le fichier manque, include continue avec un avertissement, require arrête completement la page. header.php dépend de variables créées ailleurs ($titre, $page). Si on les oublie, il y a une erreur difficile a trouver.
 
 **Partie 6 : une requête préparée suffit-elle à elle seule à protéger l'application ? L'échappement HTML et la requête préparée sont-ils interchangeables ?**
 
@@ -139,6 +139,16 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 - **Réponse rejetée ou modifiée**, avec la raison : 
 - **Vérification effectuée** : tests avec ?id=1, ?id=2, ?id=999 et le bouton Emprunter (Raspberry Pi présélectionné)
 - **Apprentissage** (une phrase, avec vos mots) : les noms des paramètres doivent être identiques entre la page qui envoie et la page qui lit
+
+### Échange n° 5
+
+- **Partie / niveau** : Partie 5, niveau 2
+- **Essai seul avant le prompt** (durée, résultat) : environ 5 min, repérage des parties qui changent d une page a l autre 
+- **Prompt envoyé** : demande du nombre de lignes identiques entre les pages
+- **Réponse retenue** (résumé) : environ 30 lignes identiques pour le haut (head + navigation) et environ 50 au total par page avec le footer et les scripts
+- **Réponse rejetée ou modifiée**, avec la raison : aucune
+- **Vérification effectuée** : relecture des pages pour confirmer les lignes en commun
+- **Apprentissage** (une phrase, avec vos mots) : une grande partie du HTML était répétée dans chaque page
 
 ### Échange n° 2
 
