@@ -5,10 +5,10 @@
 | **Numéro ETU** | ETU003556 |
 | **Nom et prénom** | Rabezandrina Soary Mbolatiana Rahamefy |
 | **Date** | 22/12/2026 |
-| **Durée réelle** |  |
+| **Durée réelle** | 5h en 3 sessions |
 | **Dépôt public** | https://github.com/soaryyyyy/remise-a-niveau-ETU003556 |
 | **Chemin de ce journal** | `journal/seance-02/journal-seance-02.md` |
-| **Dernier commit** |  |
+| **Dernier commit** | voir tag seance-02 |
 | **Système et version de PHP** | macOS, PHP 8.6.1 |
 
 ---
@@ -60,6 +60,7 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 **Partie 6 : une requête préparée suffit-elle à elle seule à protéger l'application ? L'échappement HTML et la requête préparée sont-ils interchangeables ?**
 
 > Réponse : non elle protege uniquement contre les injections sql. les deux ne sont pas interchangeables : la requête préparée sert quand on envoie une valeur à la base, l'échappement sert quand on affiche une valeur dans la page
+
 ---
 
 ## 3\. Tests du formulaire (partie 3\)
@@ -185,37 +186,39 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 ## 8\. Auto-évaluation finale (sans IA, de mémoire)
 
 **1\. Différence entre GET et POST, avec un usage de chacun dans l'application**
+get c est pour la lecture, post envoi les donnee dals les requete pour creer ou modifier. GET : detail.php?id=1 ; POST : l'enregistrement d'un prêt dans formulaire.php
 
 **2\. Pourquoi une requête préparée plutôt qu'une concaténation ?**
-
+pour que ce qui est renvoyer par l user n est pas directement dans la requete, elle protege contre les injection
 **3\. Rôle de `htmlspecialchars`, et faille évitée**
-
+htmlspecialchars transforme <, >, " en texte simple avant l'affichage, ca évite la faille XSS
 **4\. Pourquoi rediriger après un POST réussi ?**
-
+pour que F5 ne renvoie pas le formulaire, ce qui créerait un prêt en double
 **5\. Différence entre `include` et `require`**
-
+si le fichier manque, include continue avec un avertissement, require arrête completement la page. header.php dépend de variables créées ailleurs ($titre, $page). Si on les oublie, il y a une erreur difficile a trouver.
 **6\. Deux défauts de l'organisation actuelle du code (une page, un fichier)**
+le SQL est melange au HTML dans chaque page, les couleurs des états et la connexion sont repetees dans plusieurs fichiers
 
 ---
 
 ## 9\. Bilan
 
-- **Une notion maintenant claire** :  
-- **Une notion encore floue** :  
-- **Une ligne de code que je ne saurais pas expliquer** (fichier, ligne) :  
-- **Part du travail assistée par l'IA** (estimation en %) :  
-- **Trois répétitions ou défauts repérés dans mon code actuel** (pour la séance 3\) : 1\. 2\. 3\.  
+- **Une notion maintenant claire** : la faille XSS et l'injection SQL
+- **Une notion encore floue** : les transactions
+- **Une ligne de code que je ne saurais pas expliquer** (fichier, ligne) :  inc/db.php, `return htmlspecialchars($texte ?? '', ENT_QUOTES, 'UTF-8')`
+- **Part du travail assistée par l'IA** (estimation en %) :  40%
+- **Trois répétitions ou défauts repérés dans mon code actuel** (pour la séance 3\) : 1\. le SQL est melabge au HTML dans chaque page 2\. les couleurs des etars sont repetees dans plusieurs fichiers 3\. la validation du formulaire est écrite directement dans la page
 - **Question à poser en début de séance 3** :
 
 ### Niveau perçu après la séance
 
 | Compétence | 1 | 2 | 3 | 4 |
 | :---- | :---- | :---- | :---- | :---- |
-| Écrire du SQL (CREATE, INSERT, SELECT) | ☐ | ☐ | ☐ | ☐ |
-| Connexion et requêtes avec PDO | ☐ | ☐ | ☐ | ☐ |
-| Requêtes préparées | ☐ | ☐ | ☐ | ☐ |
-| Traitement d'un formulaire POST | ☐ | ☐ | ☐ | ☐ |
-| Échappement et failles XSS | ☐ | ☐ | ☐ | ☐ |
+| Écrire du SQL (CREATE, INSERT, SELECT) | ☐ | ☐ | ☒ | ☐ |
+| Connexion et requêtes avec PDO | ☐ | ☐ | ☒ | ☐ |
+| Requêtes préparées | ☐ | ☐ | ☒ | ☐ |
+| Traitement d'un formulaire POST | ☐ | ☐ | ☐ | ☒ |
+| Échappement et failles XSS | ☐ | ☐ | ☐ | ☒ |
 
 ---
 
