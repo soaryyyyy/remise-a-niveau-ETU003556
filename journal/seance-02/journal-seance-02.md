@@ -34,7 +34,7 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 | 10h02 | 1 | completer schema, init et inc, verification que data n est pas versionne | oublie des constantes PDO (ERRMODE, FETCH) | consultation Doc PHP : https://www.php.net/manual/fr/pdo.constants.php |
 | 10h25 | 2 | liste.php, ajout des couleurs selon etat, message si liste vide |  badge mis sur le td | mettre dans un span |
 | 14h10 | 3 | formulaire.php : liste des équipements disponibles depuis la base, présélection via ?equipement=, validation côté serveur, valeurs conservées en cas d'erreur, transaction INSERT + UPDATE, redirection vers liste.php | erreurs non affichées ($erreur au lieu de $erreurs[]) | ajout dans le tableau avec $erreurs[] = ...  |
-|  | 4 |  |  |  |
+| 15h50 | 4 |  équipement et historique lus en base | incoherence dans les param | reverification des param |
 |  | 5 |  |  |  |
 |  | 6 |  |  |  |
 |  | 7 |  |  |  |
@@ -130,6 +130,16 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 - **Vérification effectuée** : formulaire.php?equipement=3 présélectionne le Raspberry Pi 4
 - **Apprentissage** (une phrase, avec vos mots) : identifier par id plutot que ref 
 
+### Échange n° 4
+
+- **Partie / niveau** : Partie 4, niveau 2
+- **Essai seul avant le prompt** (durée, résultat) : environ 15 min, requête écrite avec query et la variable entre guillemets simples ; historique affiché sans boucle ; bouton Emprunter avec le paramètre equipement_id
+- **Prompt envoyé** : code de detail.php envoyé pour relecture
+- **Réponse retenue** (résumé) : requête préparée + fetch() pour un seul équipement ; foreach sur les prêts ; même nom de paramètre (equipement) que dans formulaire.php ; http_response_code(404) si l'équipement n'existe pas
+- **Réponse rejetée ou modifiée**, avec la raison : 
+- **Vérification effectuée** : tests avec ?id=1, ?id=2, ?id=999 et le bouton Emprunter (Raspberry Pi présélectionné)
+- **Apprentissage** (une phrase, avec vos mots) : les noms des paramètres doivent être identiques entre la page qui envoie et la page qui lit
+
 ### Échange n° 2
 
 - **Partie / niveau** :  
@@ -150,8 +160,7 @@ Message d'erreur PHP ou SQL copié exactement, avec le fichier et la ligne indiq
 
 | Message d'erreur exact | Cause trouvée | Correction | Comment l'éviter |
 | :---- | :---- | :---- | :---- |
-|  |  |  |  |
-
+| Warning: Trying to access array offset on false in /Users/soary/ITU/M1/remise-a-niveau-ETU003556/seance-02/detail.php on line 21 | Avec un id inexistant, fetch() renvoie false, et je lisais $equipement['etat'] | if ($equipement && $equipement['etat'] === 'Disponible') | Vérifier qu'un résultat existe avant de lire ses colonnes |
 ---
 
 ## 7\. Défi de niveau 3 (si réalisé)

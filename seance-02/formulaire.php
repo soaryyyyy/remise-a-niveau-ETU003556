@@ -35,7 +35,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $insert->execute([$nom, $email, $equipement, $date_sortie, $date_retour, $remarques]);
             $update->execute([$equipement]);
             $pdo->commit();
-            header('Location: liste.php');
+            header('Location: detail.php?id=' . $equipement);
             exit;
         } catch (Exception $e) {
             $pdo->rollBack();
