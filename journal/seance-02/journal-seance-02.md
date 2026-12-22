@@ -43,7 +43,7 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 **Partie 1 : quelle différence de comportement entre `php init.php` lancé une première fois et une seconde fois ? Quel rôle joue `PDO::ERRMODE_EXCEPTION` ? Pourquoi le fichier `.sqlite` n'est-il pas versionné ?**
 
-> Réponse :
+> Réponse : au premier lancement, creation de pret.sqlite, mais au 2e, les donnees sont reinitialisees. le role PDO::ERRMODE_EXCEPTION  est que si une requete echoue, l'erreur est directement affichee. sqlite est non versionne car c'est un fichier de donnee et il change tout le temps
 
 **Partie 2 : quelle différence entre `<?= ... ?>` et `<?php echo ... ?>` ? Pourquoi `(int)` devant `$eq['id']` ?**
 
