@@ -4,7 +4,7 @@
 | :---- | :---- |
 | **Numéro ETU** | ETU003556 |
 | **Nom et prénom** | Rabezandrina Soary Mbolatiana Rahamefy |
-| **Date** | 22/10/2026 |
+| **Date** | 22/12/2026 |
 | **Durée réelle** |  |
 | **Dépôt public** | https://github.com/soaryyyyy/remise-a-niveau-ETU003556 |
 | **Chemin de ce journal** | `journal/seance-02/journal-seance-02.md` |
@@ -20,7 +20,7 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 | Compétence | 1 | 2 | 3 | 4 |
 | :---- | :---- | :---- | :---- | :---- |
 | Écrire du SQL (CREATE, INSERT, SELECT) | ☐ | ☐ | ☒ | ☐ |
-| Connexion et requêtes avec PDO | ☐ | ☐ | ☒ | ☐ |
+| Connexion et requêtes avec PDO | ☐ | ☒ | ☐ | ☐ |
 | Requêtes préparées | ☐ | ☒ | ☐ | ☐ |
 | Traitement d'un formulaire POST | ☐ | ☐ | ☒ | ☐ |
 | Échappement et failles XSS | ☐ | ☒ | ☐ | ☐ |
@@ -31,7 +31,7 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 | Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
 | :---- | :---- | :---- | :---- | :---- |
-|  | 1 |  |  |  |
+| 10h02 | 1 | completer schema, init et inc, verification que data n est pas versionne | oublie des constantes PDO (ERRMODE, FETCH) | consultation Doc PHP : https://www.php.net/manual/fr/pdo.constants.php |
 |  | 2 |  |  |  |
 |  | 3 |  |  |  |
 |  | 4 |  |  |  |
