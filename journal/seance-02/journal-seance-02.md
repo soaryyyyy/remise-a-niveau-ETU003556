@@ -33,7 +33,7 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 | :---- | :---- | :---- | :---- | :---- |
 | 10h02 | 1 | completer schema, init et inc, verification que data n est pas versionne | oublie des constantes PDO (ERRMODE, FETCH) | consultation Doc PHP : https://www.php.net/manual/fr/pdo.constants.php |
 | 10h25 | 2 | liste.php, ajout des couleurs selon etat, message si liste vide |  badge mis sur le td | mettre dans un span |
-|  | 3 |  |  |  |
+| 14h10 | 3 | formulaire.php : liste des équipements disponibles depuis la base, présélection via ?equipement=, validation côté serveur, valeurs conservées en cas d'erreur, transaction INSERT + UPDATE, redirection vers liste.php | erreurs non affichées ($erreur au lieu de $erreurs[]) | ajout dans le tableau avec $erreurs[] = ...  |
 |  | 4 |  |  |  |
 |  | 5 |  |  |  |
 |  | 6 |  |  |  |
@@ -51,7 +51,7 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 **Partie 3 : que se passe-t-il à l'actualisation (F5) après un enregistrement ? Le résultat serait-il le même sans redirection ?**
 
-> Réponse :
+> Réponse : apres enregistrement, c est directement redirige vers liste donc F5 actualise juste la liste. Sans redirection, la page serait le meme formulaire F5 renvoie leformulaire, ce qui pourrait créer un deuxième prêt identique.
 
 **Partie 5 : combien de lignes étaient identiques entre vos pages avant la factorisation ? Quelle différence entre `include` et `require` ? Qu'y a-t-il de fragile dans le partage de variables entre fichiers ?**
 
@@ -67,12 +67,12 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 | Test | Résultat observé | Conforme au cahier des charges ? |
 | :---- | :---- | :---- |
-| Formulaire vide |  |  |
-| E-mail invalide |  |  |
-| Retour antérieur à la sortie |  |  |
-| Prêt valide : prêt enregistré, état de l'équipement modifié |  |  |
-| Actualisation (F5) après enregistrement |  |  |
-| Équipement déjà prêté, valeur du champ modifiée dans les outils de développement |  |  |
+| Formulaire vide | message d alerte : « Veuillez completer les infos » et « Veuillez entrer un email valide » ; pas enregistré  | oui |
+| E-mail invalide | message « Veuillez entrer un email valide », les autres valeurs restent | oui |
+| Retour antérieur à la sortie | message « La date de retour doit être ulterieure à la date de sortie » | oui |
+| Prêt valide : prêt enregistré, état de l'équipement modifié | Redirection vers liste.php, l'équipement passe en « Prêté »  | oui |
+| Actualisation (F5) après enregistrement | la liste se recharge, pas de doublon de pret | oui |
+| Équipement déjà prêté, valeur du champ modifiée dans les outils de développement | messafe « L'équipement n'est pas disponible », pas d enregistrement | oui |
 
 ---
 
@@ -102,13 +102,33 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 
 ### Échange n° 1
 
-- **Partie / niveau** :  
-- **Essai seul avant le prompt** (durée, résultat) :  
-- **Prompt envoyé** :  
-- **Réponse retenue** (résumé) :  
-- **Réponse rejetée ou modifiée**, avec la raison :  
-- **Vérification effectuée** (documentation PHP, test dans le navigateur, relecture du code) :  
-- **Apprentissage** (une phrase, avec vos mots) :
+- **Partie / niveau** : Partie 3, niveau 2
+- **Essai seul avant le prompt** (durée, résultat) : environ 15 min, validation écrite seule, mais les erreurs ne s'affichaient pas
+- **Prompt envoyé** : partie PHP de création des erreurs et affichage de l'erreur
+- **Réponse retenue** (résumé) : $erreurs doit être un tableau ([]) et chaque erreur ajoutée avec $erreurs[] = ... ; j'ai mis dans $erreur (sans s), ce qui écrasait le message
+- **Réponse rejetée ou modifiée**, avec la raison :
+- **Vérification effectuée** : formulaire vide envoyé, plusieurs messages d'erreur affichés
+- **Apprentissage** (une phrase, avec vos mots) : je dois mettre les erreurs dans un tableau si il peut y en avoir plusieurs
+
+### Échange n° 2
+
+- **Partie / niveau** : Partie 3, niveau 2
+- **Essai seul avant le prompt** (durée, résultat) : vérification de l'état écrite avec query et concaténation, résultat lu avec fetchAll
+- **Prompt envoyé** : code de la vérification « équipement réellement disponible »
+- **Réponse retenue** (résumé) : requête préparée (prepare + execute avec ?) et fetchColumn pour récupérer une seule valeur
+- **Réponse rejetée ou modifiée**, avec la raison :
+- **Vérification effectuée** : test avec la valeur de l'option modifiée dans les outils de développement, alerte « équipement non disponible »
+- **Apprentissage** (une phrase, avec vos mots) : fetchAll renvoie un tableau de lignes, fetchColumn renvoie une seule valeur
+
+### Échange n° 3
+
+- **Partie / niveau** : Partie 3, niveau 2
+- **Essai seul avant le prompt** (durée, résultat) : value des options avec la référence (comme en séance 1)
+- **Prompt envoyé** : je mets quoi comme velue ref ou id
+- **Réponse retenue** (résumé) : utiliser l'id, car equipement_id est un entier et ?equipement=3 utilise un id
+- **Réponse rejetée ou modifiée**, avec la raison : 
+- **Vérification effectuée** : formulaire.php?equipement=3 présélectionne le Raspberry Pi 4
+- **Apprentissage** (une phrase, avec vos mots) : identifier par id plutot que ref 
 
 ### Échange n° 2
 
