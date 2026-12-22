@@ -32,7 +32,7 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 | Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
 | :---- | :---- | :---- | :---- | :---- |
 | 10h02 | 1 | completer schema, init et inc, verification que data n est pas versionne | oublie des constantes PDO (ERRMODE, FETCH) | consultation Doc PHP : https://www.php.net/manual/fr/pdo.constants.php |
-|  | 2 |  |  |  |
+| 10h25 | 2 | liste.php, ajout des couleurs selon etat, message si liste vide |  badge mis sur le td | mettre dans un span |
 |  | 3 |  |  |  |
 |  | 4 |  |  |  |
 |  | 5 |  |  |  |
@@ -47,7 +47,7 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 **Partie 2 : quelle différence entre `<?= ... ?>` et `<?php echo ... ?>` ? Pourquoi `(int)` devant `$eq['id']` ?**
 
-> Réponse :
+> Réponse :` <?= ... ?>` et `<?php echo ... ?>` n ont aucune difference, ils ont le meme effet. `int` pour que ce qui est affiche soit toujours un nombre
 
 **Partie 3 : que se passe-t-il à l'actualisation (F5) après un enregistrement ? Le résultat serait-il le même sans redirection ?**
 

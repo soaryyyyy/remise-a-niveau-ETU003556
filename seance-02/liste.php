@@ -1,3 +1,15 @@
+<?php
+require __DIR__ . '/inc/db.php';
+
+$pdo = connecter();
+$equipements = $pdo->query('SELECT * FROM equipements ORDER BY reference ')->fetchAll();
+$couleurs = [
+    'Disponible' => 'success',
+    'Prêté'      => 'warning',
+    'En panne'   => 'danger',
+];
+
+?>
 <!DOCTYPE html>
 <html lang="fr" data-bs-theme="light">
 
@@ -32,44 +44,36 @@
     <main>
         <div class="container my-4">
             <h2>Équipements</h2>
-            <div class="table-responsive">
-                <table class="table table-striped table-hover">
-                    <thead>
-                        <tr>
-                            <th>Référence</th>
-                            <th>Désignation</th>
-                            <th>État</th>
-                            <th>Action</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td>VP-001</td>
-                            <td>Vidéoprojecteur</td>
-                            <td><span class="badge text-bg-success">Disponible</span></td>
-                            <td><a href="detail.php" class="btn btn-outline-primary btn-sm">Voir</a></td>
-                        </tr>
-                        <tr>
-                            <td>CAM-002</td>
-                            <td>Caméra HD</td>
-                            <td><span class="badge text-bg-warning">Prêté</span></td>
-                            <td><a href="detail.php" class="btn btn-outline-primary btn-sm">Voir</a></td>
-                        </tr>
-                        <tr>
-                            <td>TV-002</td>
-                            <td>Télé</td>
-                            <td><span class="badge text-bg-danger">En panne</span></td>
-                            <td><a href="detail.php" class="btn btn-outline-primary btn-sm">Voir</a></td>
-                        </tr>
-                        <tr>
-                            <td>PC-002</td>
-                            <td>Ordinateur</td>
-                            <td><span class="badge text-bg-success">Disponible</span></td>
-                            <td><a href="detail.php" class="btn btn-outline-primary btn-sm">Voir</a></td>
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
+            <?php
+            if (!$equipements) { ?>
+                <div>Aucun équipement enregistré</div>
+            <?php } ?>
+            <?php
+            if ($equipements) { ?>
+                <div class="table-responsive">
+                    <table class="table table-striped table-hover">
+                        <thead>
+                            <tr>
+                                <th>Référence</th>
+                                <th>Désignation</th>
+                                <th>État</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <?php foreach ($equipements as $eq): ?>
+                                <tr>
+                                    <td><?= e($eq['reference']) ?></td>
+                                    <td><?= e($eq['designation']) ?></td>
+                                    <td><span class="badge text-bg-<?= $couleurs[$eq['etat']] ?>"><?= e($eq['etat']) ?></span></td>
+                                    <td><a class="btn btn-sm btn-outline-primary"
+                                            href="detail.php?id=<?= (int) $eq['id'] ?>">Voir</a></td>
+                                </tr>
+                            <?php endforeach; ?>
+                        </tbody>
+                    </table>
+                </div>
+            <?php } ?>
         </div>
     </main>
 
