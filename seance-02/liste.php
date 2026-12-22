@@ -2,7 +2,10 @@
 require __DIR__ . '/inc/db.php';
 
 $pdo = connecter();
-$equipements = $pdo->query('SELECT * FROM equipements ORDER BY reference ')->fetchAll();
+$q = $_GET['q'] ?? '';
+$stmt = $pdo->prepare('SELECT * FROM equipements WHERE designation LIKE ? ORDER BY reference');
+$stmt->execute(['%' . $q . '%']);
+$equipements = $stmt->fetchAll();
 $couleurs = [
     'Disponible' => 'success',
     'Prêté' => 'warning',
@@ -15,6 +18,10 @@ require __DIR__ . '/inc/header.php';
 ?>
 <div class="container my-4">
     <h2>Équipements</h2>
+    <form method="get" class="d-flex gap-2 mb-3">
+        <input type="text" name="q" class="form-control" placeholder="Rechercher une désignation" value="<?= e($q) ?>">
+        <button type="submit" class="btn btn-primary">Rechercher</button>
+    </form>
     <?php
     if (!$equipements) { ?>
         <div>Aucun équipement enregistré</div>

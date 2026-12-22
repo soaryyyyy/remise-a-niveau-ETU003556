@@ -36,7 +36,7 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 | 14h10 | 3 | formulaire.php : liste des équipements disponibles depuis la base, présélection via ?equipement=, validation côté serveur, valeurs conservées en cas d'erreur, transaction INSERT + UPDATE, redirection vers liste.php | erreurs non affichées ($erreur au lieu de $erreurs[]) | ajout dans le tableau avec $erreurs[] = ...  |
 | 15h50 | 4 |  équipement et historique lus en base | incoherence dans les param | reverification des param |
 | 16h36 | 5 | creation de header.php et footer.php, titre et lien actif variables | code de liste copie en double dans les autres pages | un seul bloc php par page puis require header et footer |
-|  | 6 |  |  |  |
+| 19h50 | 6 | ajout recherche dans liste, injection, faille xss |  |  |
 |  | 7 |  |  |  |
 
 ### Questions posées par le TP
@@ -59,8 +59,7 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 **Partie 6 : une requête préparée suffit-elle à elle seule à protéger l'application ? L'échappement HTML et la requête préparée sont-ils interchangeables ?**
 
-> Réponse :
-
+> Réponse : non elle protege uniquement contre les injections sql. les deux ne sont pas interchangeables : la requête préparée sert quand on envoie une valeur à la base, l'échappement sert quand on affiche une valeur dans la page
 ---
 
 ## 3\. Tests du formulaire (partie 3\)
@@ -80,19 +79,19 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 ### Expérience A : injection SQL
 
-- **Requête avec concaténation** (copiez la ligne de code) :  
-- **Recherche normale** (valeur saisie et résultat) :  
-- **Recherche `' OR '1'='1`** : requête obtenue, résultat affiché, explication :  
-- **Correction appliquée** (copiez la ligne de code) :  
-- **Résultat après correction** :
+- **Requête avec concaténation** (copiez la ligne de code) : `$sql = "SELECT * FROM equipements WHERE designation LIKE '%" . $q . "%' ORDER BY reference";`
+- **Recherche normale** (valeur saisie et résultat) : Caméra, seule la caméra s'affiche
+- **Recherche `' OR '1'='1`** : requête obtenue, résultat affiché, explication : `SELECT * FROM equipements WHERE designation LIKE '%' OR '1'='1%' ORDER BY reference`, tous les équipements s'affichent. le ' ferme le texte et le reste est lu comme du sql, donc on peut changer la requête
+- **Correction appliquée** (copiez la ligne de code) : `$stmt = $pdo->prepare('SELECT * FROM equipements WHERE designation LIKE ? ORDER BY reference'); $stmt->execute(['%' . $q . '%']);`
+- **Résultat après correction** : aucun résultat, le texte est cherché tel quel
 
 ### Expérience B : faille XSS
 
-- **Ligne de code sans échappement** :  
-- **Valeur enregistrée** :  
-- **Comportement observé dans la page** :  
-- **Explication** :  
-- **Correction appliquée et résultat** :
+- **Ligne de code sans échappement** : `<?= $pret['emprunteur'] ?>`
+- **Valeur enregistrée** : `<script>alert('XSS')</script>`
+- **Comportement observé dans la page** : une alerte « XSS » s'affiche à l'ouverture de la page, le nom n apparaît pas dans l'historique
+- **Explication** : le nom est mis tel quel dans le HTML, donc le navigateur voit une vraie balise script et l'exécute. un pirate pourrait faire exécuter n'importe quel code à tous ceux qui ouvrent la page
+- **Correction appliquée et résultat** : `<?= e($pret['emprunteur']) ?>`, plus d'alerte, le texte `<script>alert('XSS')</script>` s'affiche simplement
 
 ---
 
@@ -150,15 +149,16 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 - **Vérification effectuée** : relecture des pages pour confirmer les lignes en commun
 - **Apprentissage** (une phrase, avec vos mots) : une grande partie du HTML était répétée dans chaque page
 
-### Échange n° 2
+### Échange n° 6
 
-- **Partie / niveau** :  
-- **Essai seul avant le prompt** :  
-- **Prompt envoyé** :  
-- **Réponse retenue** :  
-- **Réponse rejetée ou modifiée** :  
-- **Vérification effectuée** :  
-- **Apprentissage** :
+- **Partie / niveau** : Partie 6, niveau 2
+- **Essai seul avant le prompt** (durée, résultat) : alerte XSS obtenue, mais le nom etait invisible 
+- **Prompt envoyé** : capture de l'alerte, puis capture de l'historique avec le nom vide
+- **Réponse retenue** (résumé) : sans échappement, le navigateur lit le nom comme une vraie balise script et l'exécute ; le nom vide montrait que e() n'était pas encore remis ou que le fichier n'était pas enregistré
+- **Réponse rejetée ou modifiée**, avec la raison : 
+- **Vérification effectuée** : e() remis, fichier enregistré, page rechargée : plus d'alerte et le texte du script s'affiche
+- **Apprentissage** (une phrase, avec vos mots) : une faille XSS stockée en base touche tous ceux qui ouvrent la page
+
 
 *(Dupliquez le bloc autant de fois que nécessaire.)*
 
@@ -166,11 +166,11 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 
 ## 6\. Erreurs et corrections
 
-Message d'erreur PHP ou SQL copié exactement, avec le fichier et la ligne indiqués.
-
 | Message d'erreur exact | Cause trouvée | Correction | Comment l'éviter |
 | :---- | :---- | :---- | :---- |
 | Warning: Trying to access array offset on false in /Users/soary/ITU/M1/remise-a-niveau-ETU003556/seance-02/detail.php on line 21 | Avec un id inexistant, fetch() renvoie false, et je lisais $equipement['etat'] | if ($equipement && $equipement['etat'] === 'Disponible') | Vérifier qu'un résultat existe avant de lire ses colonnes |
+| Warning: Undefined variable $q in /Users/soary/ITU/M1/remise-a-niveau-ETU003556/seance-02/liste.php on line 19 | $q utilisée dans le champ de recherche mais j ai oublie de le creer | $q = $_GET['q'] ?? ''; dans le bloc PHP avant le require du header | Créer les variables avant de les utiliser |
+
 ---
 
 ## 7\. Défi de niveau 3 (si réalisé)
