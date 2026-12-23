@@ -38,7 +38,7 @@ Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez r
 | :---- | :---- | :---- | :---- | :---- |
 | 10h55 | 1 | observation de la requête, chemin_courant(), config et connexion unique |  |  |
 | 16h10 | 2 | routes, routeur, index.php, actions provisoires, erreur() | erreur() appelée mais pas encore créée | ajout de erreur() dans router.php |
-|  | 3 |  |  |  |
+| 16h45 (reprise 20h45) | 3 | helpers, layout, migration des pages en actions + gabarits, retour d un prêt en POST | bouton de retour placé hors de la boucle des prêts ($pret pas encore défini), mauvais nom de gabarit dans vue() | formulaire de retour dans le foreach, nom du fichier de templates/ dans vue() |
 |  | 4 |  |  |  |
 |  | 5 |  |  |  |
 |  | 6 |  |  |  |
@@ -60,7 +60,7 @@ Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez r
 
 **Partie 3 : combien de fichiers PHP sont accessibles directement depuis le navigateur ? Que contenait chaque ancienne page que vous avez désormais écrit une seule fois ?**
 
-> Réponse :
+> Réponse : seul le fichier index. chaque page contenaait : le require de inc/db.php et l'appel à connecter(), la définition de $titre et $page, puis les require du header et du footer, le tabelau des couleur
 
 **Partie 5 : quelle règle d'architecture déduisez-vous pour les fichiers de configuration, les mots de passe et les bases de données ?**
 
@@ -128,6 +128,7 @@ Message d'erreur copié exactement, avec le fichier et la ligne indiqués.
 | Message d'erreur exact | Cause trouvée | Correction | Comment l'éviter |
 | :---- | :---- | :---- | :---- |
 | Fatal error: Uncaught Error: Call to undefined function erreur() in /Users/soary/ITU/M1/remise-a-niveau-ETU003556/seance-03/src/router.php:24 | le routeur appelle erreur() mais la fonction n existe pas encore | ajout de erreur() dans src/router.php | vérifier que toutes les fonctions appelées existent avant de tester |
+| Fatal error: Uncaught Error: Failed opening required '.../seance-03/templates/inc/db.php' in .../seance-03/templates/accueil.php:2 | il contenait l ancien code de la séance 2 avec require inc/db.php | ne garder que du html | ne mettre que du html, pas de require ni de SQL |
 
 ---
 

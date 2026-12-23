@@ -1,57 +1,6 @@
-<?php
-require __DIR__ . '/inc/db.php';
-
-$pdo = connecter();
-$equipements = $pdo->query('SELECT * FROM equipements WHERE etat = \'Disponible\' ORDER BY reference ')->fetchAll();
-$param_eq = (int) ($_GET['equipement'] ?? 0);
-$nom = trim($_POST['emprunteur'] ?? '');
-$email = trim($_POST['email'] ?? '');
-$equipement = (int) ($_POST['equipement'] ?? 0);
-$date_sortie = $_POST['date_sortie'] ?? '';
-$date_retour = $_POST['date_retour'] ?? '';
-$remarques = ($_POST['remarques'] ?? '');
-$erreurs = [];
-$r = $pdo->prepare('SELECT etat FROM equipements WHERE id = ?');
-$r->execute([$equipement]);
-$etat = $r->fetchColumn();
-if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    if ($nom === '' || $email === '' || $date_sortie === '' || $date_retour === '') {
-        $erreurs[] = 'Veuillez completer les infos';
-    }
-    if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
-        $erreurs[] = 'Veuillez entrer un email valide';
-    }
-    if ($date_retour < $date_sortie) {
-        $erreurs[] = 'La date de retour doit être ulterieure à la date de sortie';
-    }
-    if ($etat !== 'Disponible') {
-        $erreurs[] = 'L\'équipement n\'est pas disponible';
-    }
-    if (!$erreurs) {
-        try {
-            $pdo->beginTransaction();
-            $insert = $pdo->prepare('INSERT INTO prets (emprunteur, email, equipement_id, date_sortie, date_retour_prevue, remarques) VALUES (?, ?, ?, ?, ?, ?)');
-            $update = $pdo->prepare('UPDATE equipements SET etat = \'Prêté\' WHERE id = ?');
-            $insert->execute([$nom, $email, $equipement, $date_sortie, $date_retour, $remarques]);
-            $update->execute([$equipement]);
-            $pdo->commit();
-            header('Location: detail.php?id=' . $equipement);
-            exit;
-        } catch (Exception $e) {
-            $pdo->rollBack();
-            $erreurs[] = "Erreur lors de l'enregistrement." . $e->getMessage();
-        }
-
-    }
-}
-
-$titre = 'Nouveau prêt';
-$page = 'formulaire';
-require __DIR__ . '/inc/header.php';
-?>
 <div class="container my-4">
     <h2>Nouveau prêt</h2>
-    <form action="#" method="post">
+    <form action="<?= url('/prets/nouveau') ?>" method="post">
         <div class="mb-3">
             <label for="emprunteur" class="form-label">Nom de l'emprunteur</label>
             <input type="text" id="emprunteur" name="emprunteur" class="form-control" value="<?= e($nom) ?>">
@@ -101,4 +50,3 @@ require __DIR__ . '/inc/header.php';
         </div>
     <?php endif; ?>
 </div>
-<?php require __DIR__ . '/inc/footer.php'; ?>

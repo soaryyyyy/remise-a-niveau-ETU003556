@@ -23,9 +23,3 @@ function repartir(string $methode, string $chemin, array $routes): void
     }
     erreur(404, 'Page introuvable.');
 }
-function erreur(int $code, string $message): void
-{
-    http_response_code($code);
-    echo "Erreur $code : $message";
-    exit;
-}
