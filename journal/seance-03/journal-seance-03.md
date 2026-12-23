@@ -37,7 +37,7 @@ Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez r
 | Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
 | :---- | :---- | :---- | :---- | :---- |
 | 10h55 | 1 | observation de la requête, chemin_courant(), config et connexion unique |  |  |
-|  | 2 |  |  |  |
+| 16h10 | 2 | routes, routeur, index.php, actions provisoires, erreur() | erreur() appelée mais pas encore créée | ajout de erreur() dans router.php |
 |  | 3 |  |  |  |
 |  | 4 |  |  |  |
 |  | 5 |  |  |  |
@@ -54,6 +54,9 @@ Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez r
 **Partie 2 : que signifie l'opérateur `...` dans `$action(...)` ? Pourquoi distinguer 404 et 405 ? Quel est l'intérêt de convertir les paramètres en entiers à cet endroit ?**
 
 > Réponse :
+> - comme une url peut avoir plusieurs parametres, `...` permet de separer ces parametres donc c surtout pour pouvoir mettre autant de parametre dans les urls pour ne pas avoir de code redondant, pour pouvoir lutiliser partout
+> - on les distingue pour savoir l erreur precise 
+> - on convertit les parametre en entier afin de nous assurer que la valeur est vraiment un  entier et comme c est fait dans le routeur, c est fait une seule fois pour toutes les actions
 
 **Partie 3 : combien de fichiers PHP sont accessibles directement depuis le navigateur ? Que contenait chaque ancienne page que vous avez désormais écrit une seule fois ?**
 
@@ -124,7 +127,7 @@ Message d'erreur copié exactement, avec le fichier et la ligne indiqués.
 
 | Message d'erreur exact | Cause trouvée | Correction | Comment l'éviter |
 | :---- | :---- | :---- | :---- |
-|  |  |  |  |
+| Fatal error: Uncaught Error: Call to undefined function erreur() in /Users/soary/ITU/M1/remise-a-niveau-ETU003556/seance-03/src/router.php:24 | le routeur appelle erreur() mais la fonction n existe pas encore | ajout de erreur() dans src/router.php | vérifier que toutes les fonctions appelées existent avant de tester |
 
 ---
 
