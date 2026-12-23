@@ -36,7 +36,7 @@ Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez r
 
 | Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
 | :---- | :---- | :---- | :---- | :---- |
-|  | 1 |  |  |  |
+| 10h55 | 1 | observation de la requête, chemin_courant(), config et connexion unique |  |  |
 |  | 2 |  |  |  |
 |  | 3 |  |  |  |
 |  | 4 |  |  |  |
@@ -45,9 +45,11 @@ Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez r
 
 ### Questions posées par le TP
 
+> Observation : la methode reste GET, l'url, le chemin et la requête changent ; le chemin s arrête avant le ?, seul `/equipements/3?q=cam `a une requete, c est toujours index.php qui est affiché
+
 **Partie 1 : quelle différence de comportement entre `/equipements` et `/equipements/` avant et après `rtrim` ? Pourquoi `public/` est-il passé en racine du serveur plutôt que `seance-03/` ?**
 
-> Réponse :
+> Réponse : avant rtrim, /equipements et /equipements/ donnent deux chemins différents donc deux pages différentes (la 2e donne une erreur 404), après rtrim, le / de la fin est enlevé et les deux adresses donnent le même chemin /equipements. pour que seul ce qui est dans public soit visible depuis le navigateur afin que data soit pas telechargeable
 
 **Partie 2 : que signifie l'opérateur `...` dans `$action(...)` ? Pourquoi distinguer 404 et 405 ? Quel est l'intérêt de convertir les paramètres en entiers à cet endroit ?**
 
@@ -94,13 +96,13 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 
 ### Échange n° 1
 
-- **Partie / niveau** :  
-- **Essai seul avant le prompt (durée, résultat)** :  
-- **Prompt envoyé** :  
-- **Réponse retenue (résumé)** :  
-- **Réponse rejetée ou modifiée, avec la raison** :  
-- **Vérification effectuée (documentation, test, relecture du code)** :  
-- **Apprentissage (une phrase, avec vos mots)** :
+- **Partie / niveau** : Partie 1, niveau 1
+- **Essai seul avant le prompt (durée, résultat)** : quelques minutes, observation de la requête faite seule, j ai pas reuusi a ompleterles trous de chemin_courant() et j ai rien compris sur 1.3
+- **Prompt envoyé** : trous de chemin_courant() consigne de la 1.3 
+- **Réponse retenue (résumé)** : parse_url pour garder le chemin, rtrim pour enlever le / final, static $pdo + if pour avoir  qu une seule connexion
+- **Réponse rejetée ou modifiée, avec la raison** : déplacer e() dans un helper. ce n'est pas encore demande
+- **Vérification effectuée (documentation, test, relecture du code)** : /equipements et /equipements/ donnent le même chemin
+- **Apprentissage (une phrase, avec vos mots)** : la variable static garde sa valeur entre deux appels de la fonction
 
 ### Échange n° 2
 
@@ -181,3 +183,6 @@ Message d'erreur copié exactement, avec le fichier et la ligne indiqués.
 - [ ] Captures dans `journal/seance-03/captures/`  
 - [ ] Sources placées dans `seance-03/`, commits poussés  
 - [ ] Tag `seance-03` créé et poussé
+
+
+
