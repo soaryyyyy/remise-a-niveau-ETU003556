@@ -5,7 +5,7 @@
 | **Numéro ETU** | ETU003556 |
 | **Nom et prénom** | Rabezandrina Soary Mbolatiana Rahamefy |
 | **Date** | 23/12/2026 et 27/12/2026 |
-| **Durée réelle** |  |
+| **Durée réelle** | 4h15 |
 | **Dépôt public** |  https://github.com/soaryyyyy/remise-a-niveau-ETU003556 |
 | **Chemin de ce journal** | `journal/seance-03/journal-seance-03.md` |
 | **Dernier commit** |  |
@@ -143,37 +143,37 @@ Message d'erreur copié exactement, avec le fichier et la ligne indiqués.
 ## 8\. Auto-évaluation finale (sans IA, de mémoire)
 
 **1\. Définissez le point d'entrée unique et indiquez le problème de la séance 2 qu'il résout**
-
+c un seul fichier qui recoit toutes les requetes, ca evite la repetition de code
 **2\. Pourquoi `public/` est-il le seul dossier exposé par le serveur ?**
-
+pour que les fichiers sensibles ne soient pas envoyes
 **3\. Que contient `$_SERVER['REQUEST_URI']` et comment isole-t-on le chemin ?**
-
+le chemin et ses parametres, on isole avec parse_url et on enleve le / a la fin
 **4\. Quelle différence entre une erreur 404 et une erreur 405 ?**
-
+404 indique que le chemin n existe pas et 405 que la methode n existe pas
 **5\. Quel est le rôle de `ob_start()` et `ob_get_clean()` dans la fonction `vue()` ?**
-
+ils prennent le HTML du gabarit dans $contenu au lieu de l afficher, pour l insérer ensuite au milieu du layout
 **6\. Deux défauts de l'organisation actuelle (fonctions globales, SQL dans les actions...)**
-
+toutes les fonctions sont globales, et le SQL est écrit directement dans les actions avec la validation
 ---
 
 ## 9\. Bilan
 
-- **Une notion maintenant claire** :  
-- **Une notion encore floue** :  
-- **Une ligne de code que je ne saurais pas expliquer** (fichier, ligne) :  
-- **Part du travail assistée par l'IA** (estimation en %) :  
-- **Trois limites de mon code actuel (pour la séance 4\)** : 1\. 2\. 3\.  
+- **Une notion maintenant claire** :  le point d entree unique
+- **Une notion encore floue** :  la session php, mise en tampon
+- **Une ligne de code que je ne saurais pas expliquer** (fichier, ligne) :  src/helpers.php, `extract($donnees);` dans vue()
+- **Part du travail assistée par l'IA** (estimation en %) : 40% 
+- **Trois limites de mon code actuel (pour la séance 4\)** : 1\. actions écrites comme fonctions globales 2\. requêtes SQL au milieu de la logique des actions 3\. code répété entre action_formulaire et action_enregistrer (requête des équipements disponibles, appel à vue)
 - **Question à poser en début de séance 4** :
 
 ### Niveau perçu après la séance
 
 | Compétence | 1 | 2 | 3 | 4 |
 | :---- | :---- | :---- | :---- | :---- |
-| Lire une requête HTTP (méthode, chemin) | ☐ | ☐ | ☐ | ☐ |
-| Écrire une expression régulière simple | ☐ | ☐ | ☐ | ☐ |
-| Organiser du code en plusieurs fichiers | ☐ | ☐ | ☐ | ☐ |
-| Utiliser les fonctions de mise en tampon (`ob_start`) | ☐ | ☐ | ☐ | ☐ |
-| Notions de sécurité d'un serveur web | ☐ | ☐ | ☐ | ☐ |
+| Lire une requête HTTP (méthode, chemin) | ☐ | ☐ | ☐ | ☒ |
+| Écrire une expression régulière simple | ☐ | ☐ | ☒ | ☐ |
+| Organiser du code en plusieurs fichiers | ☐ | ☐ | ☐ | ☒ |
+| Utiliser les fonctions de mise en tampon (`ob_start`) | ☐ | ☒ | ☐ | ☐ |
+| Notions de sécurité d'un serveur web | ☐ | ☐ | ☒ | ☐ |
 
 ---
 
