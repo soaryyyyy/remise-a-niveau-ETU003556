@@ -41,7 +41,7 @@ Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez r
 | 16h45 (reprise 20h45) | 3 | helpers, layout, migration des pages en actions + gabarits, retour d un prêt en POST | bouton de retour placé hors de la boucle des prêts ($pret pas encore défini), mauvais nom de gabarit dans vue() | formulaire de retour dans le foreach, nom du fichier de templates/ dans vue() |
 | 14h30 | 4 | tests des 9 requêtes avec postman |  |  |
 | 14h57 | 5 | base déplacée dans public, tests avec curl, base remise dans data |  |  |
-|  | 6 |  |  |  |
+| 22h00 | 6 | ajout message de confirmation apres pret oou retour |  |  |
 
 ### Questions posées par le TP
 
@@ -133,10 +133,10 @@ Message d'erreur copié exactement, avec le fichier et la ligne indiqués.
 
 ## 7\. Défi de niveau 3 (si réalisé)
 
-- **Défi choisi** (A, B, C ou D) :  
-- **Démarche suivie** :  
-- **Résultat** (captures dans `journal/seance-03/captures/`) :  
-- **Limites constatées** :
+- **Défi choisi** (A, B, C ou D) :  B
+- **Démarche suivie** :  après le commit, le message est mis dans $_SESSION['message'] avant la redirection ; layout.php l affiche au début du main puis le supprime avec unset, donc il ne s affiche qu une seule fois. la session est nécessaire car la redirection crée une nouvelle requête et une variable normale serait perdue
+- **Résultat** (captures dans `journal/seance-03/captures/`) : defi-B.png 
+- **Limites constatées** : un seul message possible, il y a que les messages de succes
 
 ---
 

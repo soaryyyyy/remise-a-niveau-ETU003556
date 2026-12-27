@@ -44,13 +44,13 @@ function action_formulaire(): void
 
     vue('formulaire', [
         'equipements' => $equipements,
-        'param_eq'    => $param_eq,
-        'nom'         => '',
-        'email'       => '',
+        'param_eq' => $param_eq,
+        'nom' => '',
+        'email' => '',
         'date_sortie' => '',
         'date_retour' => '',
-        'remarques'   => '',
-        'erreurs'     => [],
+        'remarques' => '',
+        'erreurs' => [],
     ], 'Nouveau prêt');
 }
 
@@ -90,6 +90,7 @@ function action_enregistrer(): void
             $update = $pdo->prepare("UPDATE equipements SET etat = 'Prêté' WHERE id = ?");
             $update->execute([$equipement]);
             $pdo->commit();
+            $_SESSION['message'] = 'Prêt enregistré';
             rediriger('/equipements/' . $equipement);
         } catch (Exception $e) {
             $pdo->rollBack();
@@ -100,13 +101,13 @@ function action_enregistrer(): void
     $equipements = $pdo->query("SELECT * FROM equipements WHERE etat = 'Disponible' ORDER BY reference")->fetchAll();
     vue('formulaire', [
         'equipements' => $equipements,
-        'param_eq'    => $equipement,
-        'nom'         => $nom,
-        'email'       => $email,
+        'param_eq' => $equipement,
+        'nom' => $nom,
+        'email' => $email,
         'date_sortie' => $date_sortie,
         'date_retour' => $date_retour,
-        'remarques'   => $remarques,
-        'erreurs'     => $erreurs,
+        'remarques' => $remarques,
+        'erreurs' => $erreurs,
     ], 'Nouveau prêt');
 }
 
@@ -131,6 +132,9 @@ function action_retour(int $id): void
         $etat = $pdo->prepare("UPDATE equipements SET etat = 'Disponible' WHERE id = ?");
         $etat->execute([$pret['equipement_id']]);
         $pdo->commit();
+        $_SESSION['message'] = 'Prêt rendu';
+
+
     } catch (Exception $e) {
         $pdo->rollBack();
         erreur(500, "Erreur lors de l'enregistrement du retour.");

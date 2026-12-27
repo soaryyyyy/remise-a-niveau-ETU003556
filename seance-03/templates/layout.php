@@ -34,6 +34,12 @@
     </header>
 
     <main>
+        <?php if (!empty($_SESSION['message'])): ?>
+            <div class="container mt-3">
+                <div class="alert alert-success"><?= e($_SESSION['message']) ?></div>
+            </div>
+            <?php unset($_SESSION['message']); ?>
+        <?php endif; ?>
         <?= $contenu ?>
     </main>
 
