@@ -40,7 +40,7 @@ Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez r
 | 16h10 | 2 | routes, routeur, index.php, actions provisoires, erreur() | erreur() appelée mais pas encore créée | ajout de erreur() dans router.php |
 | 16h45 (reprise 20h45) | 3 | helpers, layout, migration des pages en actions + gabarits, retour d un prêt en POST | bouton de retour placé hors de la boucle des prêts ($pret pas encore défini), mauvais nom de gabarit dans vue() | formulaire de retour dans le foreach, nom du fichier de templates/ dans vue() |
 | 14h30 | 4 | tests des 9 requêtes avec postman |  |  |
-|  | 5 |  |  |  |
+| 14h57 | 5 | base déplacée dans public, tests avec curl, base remise dans data |  |  |
 |  | 6 |  |  |  |
 
 ### Questions posées par le TP
@@ -64,7 +64,7 @@ Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez r
 
 **Partie 5 : quelle règle d'architecture déduisez-vous pour les fichiers de configuration, les mots de passe et les bases de données ?**
 
-> Réponse :
+> Réponse : ils ne doivent jamais être dans le dossier public.
 
 ---
 
@@ -86,11 +86,10 @@ Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez r
 
 ## 4\. Expérience de la partie 5 : exposer la base
 
-- **Adresse testée et code obtenu pour `/pret.sqlite` avec la base dans `public/`** :  
-- **Codes obtenus pour `/src/db.php`, `/templates/layout.php`, `/data/pret.sqlite` avec la base remise dans `data/`** :  
-- **Explication du risque** :  
-- **Règle d'architecture retenue** :
-
+- **Adresse testée et code obtenu pour `/pret.sqlite` avec la base dans `public/`** : `http://localhost:8000/pret.sqlite` → 200 OK, fichier de 20 480 octets envoyé (la base entière peut être téléchargée)
+- **Codes obtenus pour `/src/db.php`, `/templates/layout.php`, `/data/pret.sqlite` avec la base remise dans `data/`** : 404 pour les trois
+- **Explication du risque** : tout fichier dans public est envoyé tel quel par le serveur ; si la base est dedans, n importe qui peut la télécharger
+- **Règle d'architecture retenue** : ne pas mettre dans public la config, les mots de passe et la base
 ---
 
 ## 5\. Journal IA
@@ -109,13 +108,13 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 
 ### Échange n° 2
 
-- **Partie / niveau** :  
-- **Essai seul avant le prompt (durée, résultat)** :  
-- **Prompt envoyé** :  
-- **Réponse retenue (résumé)** :  
-- **Réponse rejetée ou modifiée, avec la raison** :  
-- **Vérification effectuée (documentation, test, relecture du code)** :  
-- **Apprentissage (une phrase, avec vos mots)** :
+- **Partie / niveau** : Partie 5, niveau 2
+- **Essai seul avant le prompt (durée, résultat)** : quelques minutes, base déplacée dans public, curl sur /pret.sqlite renvoie 200 avec Content-Length: 20480 et un Warning « Binary output »
+- **Prompt envoyé** : résultat de curl pour /pret.sqlite, demande d explication de la réponse
+- **Réponse retenue (résumé)** : 200 + 20 480 octets = le serveur envoie le fichier de la base en entier ; le Warning montre que c est un fichier binaire (la vraie base SQLite), donc n importe qui peut la télécharger
+- **Réponse rejetée ou modifiée, avec la raison** : aucune
+- **Vérification effectuée (documentation, test, relecture du code)** : tests de /src/db.php, /templates/layout.php et /data/pret.sqlite : 404 pour les trois
+- **Apprentissage (une phrase, avec vos mots)** : tout ce qui est dans public peut être téléchargé
 
 *(Dupliquez le bloc autant de fois que nécessaire.)*
 
