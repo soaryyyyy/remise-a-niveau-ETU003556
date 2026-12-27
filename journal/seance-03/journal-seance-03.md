@@ -4,7 +4,7 @@
 | :---- | :---- |
 | **Numéro ETU** | ETU003556 |
 | **Nom et prénom** | Rabezandrina Soary Mbolatiana Rahamefy |
-| **Date** | 23/12/2026 |
+| **Date** | 23/12/2026 et 27/12/2026 |
 | **Durée réelle** |  |
 | **Dépôt public** |  https://github.com/soaryyyyy/remise-a-niveau-ETU003556 |
 | **Chemin de ce journal** | `journal/seance-03/journal-seance-03.md` |
@@ -39,7 +39,7 @@ Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez r
 | 10h55 | 1 | observation de la requête, chemin_courant(), config et connexion unique |  |  |
 | 16h10 | 2 | routes, routeur, index.php, actions provisoires, erreur() | erreur() appelée mais pas encore créée | ajout de erreur() dans router.php |
 | 16h45 (reprise 20h45) | 3 | helpers, layout, migration des pages en actions + gabarits, retour d un prêt en POST | bouton de retour placé hors de la boucle des prêts ($pret pas encore défini), mauvais nom de gabarit dans vue() | formulaire de retour dans le foreach, nom du fichier de templates/ dans vue() |
-|  | 4 |  |  |  |
+| 14h30 | 4 | tests des 9 requêtes avec postman |  |  |
 |  | 5 |  |  |  |
 |  | 6 |  |  |  |
 
@@ -72,15 +72,15 @@ Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez r
 
 | Test | Résultat observé | Conforme à l'attendu ? |
 | :---- | :---- | :---- |
-| `GET /` |  |  |
-| `GET /equipements/` |  |  |
-| `GET /equipements/3?q=x` |  |  |
-| `GET /equipements/999` |  |  |
-| `GET /equipements/abc` |  |  |
-| `POST /equipements` |  |  |
-| `GET /prets/3/retour` |  |  |
-| `POST /prets/3/retour` (prêt déjà rendu) |  |  |
-| `GET /index.php` |  |  |
+| `GET /` | 200, tableau de bord affiché | oui |
+| `GET /equipements/` | 200, liste affichée (le / final est enlevé par rtrim) | oui |
+| `GET /equipements/3?q=x` | 200, fiche du Raspberry Pi 4 (le ?q=x est ignoré) | oui |
+| `GET /equipements/999` | 404, « Équipement introuvable » | oui |
+| `GET /equipements/abc` | 404, « Page introuvable » (abc ne correspond pas à \d+) | oui |
+| `POST /equipements` | 405, méthode non autorisée | oui |
+| `GET /prets/3/retour` | 405, la route n existe qu en POST | oui |
+| `POST /prets/3/retour` (prêt déjà rendu) | 1er essai : 302 vers /equipements/2 ; 2e essai : 409 « Ce prêt a déjà été rendu » | oui |
+| `GET /index.php` | 404, « Page introuvable » | oui |
 
 ---
 
