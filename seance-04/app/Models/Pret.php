@@ -73,4 +73,19 @@ class Pret
             throw $e;
         }
     }
+    public static function retards(): array
+    {
+        $stmt = Database::connexion()->prepare(
+            'SELECT prets.*, equipements.reference, equipements.designation
+         FROM prets
+         JOIN equipements ON prets.equipement_id = equipements.id
+         WHERE prets.date_retour_effective IS NULL
+         AND prets.date_retour_prevue < :date
+         ORDER BY prets.date_retour_prevue ASC'
+        );
+
+        $stmt->execute([':date' => date('Y-m-d')]);
+
+        return $stmt->fetchAll();
+    }
 }

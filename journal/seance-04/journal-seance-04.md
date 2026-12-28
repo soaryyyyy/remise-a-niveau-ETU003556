@@ -40,7 +40,7 @@ Notez aussi lesquelles des trois limites de la séance 3 la séance 4 doit trait
 | 20h35 | 3 | classes Request, Controller, Router, contrôleurs Accueil, Equipement, Pret, modèle Pret, nouvelles routes, suppression de src et templates |  |  |
 | 22h25 | 4 | test avec base temporaire, fonction verifier, 10 vérifications | DB_FILE défini deux fois | ajout condition dans config |
 | 23h05 | 5 | ajout condition 14 jours et test |  |  |
-|  | 6 |  |  |  |
+| 23h20 | 6 | defi B, ajout de methodes, route et vue | le nom dans la route et dans le contrôleur était différent | renommer |
 
 ### Questions posées par le TP
 
@@ -139,16 +139,17 @@ Message d'erreur copié exactement, avec le fichier et la ligne indiqués.
 
 | Message d'erreur exact | Cause trouvée | Correction | Comment l'éviter |
 | :---- | :---- | :---- | :---- |
+| `Fatal error: Uncaught Error: Call to undefined method App\Controllers\PretController::retards()` (Router.php, ligne 27) | le nom dans la route et dans le contrôleur était différent | renommer la méthode en retards() | utiliser le même nom dans la route et le contrôleur |
 |  |  |  |  |
 
 ---
 
 ## 7\. Défi de niveau 3 (si réalisé)
 
-- **Défi choisi** (A, B, C ou D) :  
-- **Démarche suivie** :  
-- **Résultat** (captures dans `journal/seance-04/captures/`) :  
-- **Limites constatées** :
+- **Défi choisi** (A, B, C ou D) :  B
+- **Démarche suivie** :  creation de la methode retards dans models et controllers, ajout de la route et creation de la page
+- **Résultat** (captures dans `journal/seance-04/captures/`) : retard.png 
+- **Limites constatées** : pas de lien dans le menu
 
 ---
 

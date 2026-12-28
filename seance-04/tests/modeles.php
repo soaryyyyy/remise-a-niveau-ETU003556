@@ -54,7 +54,7 @@ verifier(!empty(Pret::valider($valeursPrete)), 'valider() refuse un équipement 
 
 $plus14 = $valeurs;
 $plus14['date_retour'] = '2027-01-15';
-verifier(!empty(Pret::valider($plus14)), 'valider() refuse un prêt qui dépasse 14 jours');
+verifier(!empty(Pret::valider($plus14)), 'valider() pas plus de 14 jours');
 
 Pret::enregistrer($valeurs);
 verifier(Equipement::trouver(1)['etat'] === 'Prêté', 'enregistrer() change l’état en Prêté');
