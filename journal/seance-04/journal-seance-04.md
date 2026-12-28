@@ -5,10 +5,10 @@
 | **Numéro ETU** | ETU003556 |
 | **Nom et prénom** | Rabezandrina Soary Mbolatiana Rahamefy |
 | **Date** | 28/12/2026 |
-| **Durée réelle** |  |
+| **Durée réelle** | 4h45 |
 | **Dépôt public** |  https://github.com/soaryyyyy/remise-a-niveau-ETU003556 |
 | **Chemin de ce journal** | `journal/seance-04/journal-seance-04.md` |
-| **Dernier commit** |  |
+| **Dernier commit** | 41621ad |
 | **Système et version de PHP** | macOS, PHP 8.6.1 |
 
 ---
@@ -156,37 +156,44 @@ Message d'erreur copié exactement, avec le fichier et la ligne indiqués.
 ## 8\. Auto-évaluation finale (sans IA, de mémoire)
 
 **1\. Rôle du modèle, de la vue et du contrôleur, en une phrase chacun**
+- le modele : gère les données et la logique métier
+- vue gere l affichage des donnees
+- controller relit vue et modele
 
 **2\. Deux règles de dépendance entre modèle, vue et contrôleur**
+la vue ne communique pas directement avec la base de données et le modèle ne dépend pas de la vue.
 
 **3\. Rôle du chargeur automatique et association d'une classe à un fichier**
-
+lire le contenu d une classe pas encore utilisee
 **4\. Pourquoi tester un modèle sans passer par le navigateur ?**
+pour verifier si ca fonctionne meme sans interface
 
 **5\. Différence entre une méthode `static` et une méthode d'instance, avec un exemple de chaque dans l'application**
-
-**6\. Deux limites de ce MVC fait maison**
+static s'utilise directement dans la classe, instance a besoin d un objet Equipement::tous() et $router->traiter($request)
+**6\. Deux limites de ce MVC fait maison** 
+- moins de fonctionnalités qu'un framework 
+- beaucoup de gestion manuelle du code et des erreurs.
 
 ---
 
 ## 9\. Bilan
 
-- **Une notion maintenant claire** :  
-- **Une notion encore floue** :  
+- **Une notion maintenant claire** :  chargeur auto
+- **Une notion encore floue** :  le routeur avec `new $classe()` et `$controleur->$fonction()`
 - **Une ligne de code que je ne saurais pas expliquer** (fichier, ligne) :  
-- **Part du travail assistée par l'IA** (estimation en %) :  
-- **Trois éléments de code écrits à la main qu'une bibliothèque pourrait fournir (pour la séance 5\)** : 1\. 2\. 3\.  
+- **Part du travail assistée par l'IA** (estimation en %) : 40% 
+- **Trois éléments de code écrits à la main qu'une bibliothèque pourrait fournir (pour la séance 5\)** : 1. le chargeur automatique (Composer) 2. le routeur 3. la validation des formulaires
 - **Question à poser en début de séance 5** :
 
 ### Niveau perçu après la séance
 
 | Compétence | 1 | 2 | 3 | 4 |
 | :---- | :---- | :---- | :---- | :---- |
-| Écrire une classe PHP (méthodes, propriétés, `static`) | ☐ | ☐ | ☐ | ☐ |
-| Utiliser les espaces de noms et le chargement automatique | ☐ | ☐ | ☐ | ☐ |
-| Séparer modèle, vue et contrôleur | ☐ | ☐ | ☐ | ☐ |
-| Écrire un test automatisé simple | ☐ | ☐ | ☐ | ☐ |
-| Expliquer une règle de dépendance entre couches | ☐ | ☐ | ☐ | ☐ |
+| Écrire une classe PHP (méthodes, propriétés, `static`) | ☐ | ☐ | ☐ | ☒ |
+| Utiliser les espaces de noms et le chargement automatique | ☐ | ☐ | ☒ | ☐ |
+| Séparer modèle, vue et contrôleur | ☐ | ☐ | ☐ | ☒ |
+| Écrire un test automatisé simple | ☐ | ☐ | ☒ | ☐ |
+| Expliquer une règle de dépendance entre couches | ☐ | ☐ | ☒ | ☐ |
 
 ---
 
