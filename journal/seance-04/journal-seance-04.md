@@ -39,7 +39,7 @@ Notez aussi lesquelles des trois limites de la séance 3 la séance 4 doit trait
 | 16h55 | 2 | chargeur automatique dans app/autoload.php, modifier index.php, tester avec essai.php |  |  |
 | 20h35 | 3 | classes Request, Controller, Router, contrôleurs Accueil, Equipement, Pret, modèle Pret, nouvelles routes, suppression de src et templates |  |  |
 | 22h25 | 4 | test avec base temporaire, fonction verifier, 10 vérifications | DB_FILE défini deux fois | ajout condition dans config |
-|  | 5 |  |  |  |
+| 23h05 | 5 | ajout condition 14 jours et test |  |  |
 |  | 6 |  |  |  |
 
 ### Questions posées par le TP
@@ -62,7 +62,7 @@ Notez aussi lesquelles des trois limites de la séance 3 la séance 4 doit trait
 
 **Partie 5 : combien de fichiers la règle des 14 jours a-t-elle demandé de modifier, et lesquels ? Comment se compare l'effort avec celui de la séance 2 ?**
 
-> Réponse :
+> Réponse : 1 seul fichier ( models pret), en séance 2 c était aussi 1 fichier dans formulaire mais la validation était mélangée avec le SQL et le HTML
 
 ---
 
@@ -81,9 +81,9 @@ Notez aussi lesquelles des trois limites de la séance 3 la séance 4 doit trait
 
 ## 4\. Expérience A de la partie 5 : modifier une règle de gestion
 
-- **Règle ajoutée (durée maximale de 14 jours) et fichiers modifiés** :  
-- **Même modification dans la séance 2 : fichiers concernés** :  
-- **Conclusion sur la séparation des responsabilités** :
+- **Règle ajoutée (durée maximale de 14 jours) et fichiers modifiés** :  un prêt ne peut pas dépasser 14 jours, modifié dans app/Models/Pret.php (valider) ajout test dans tests/modeles.php
+- **Même modification dans la séance 2 : fichiers concernés** :  page formulaire mais la validation était mélangée avec le SQL et le HTML
+- **Conclusion sur la séparation des responsabilités** : les règles sont à un seul endroit, on sait où modifier et on peut tester sans navigateur
 
 ---
 
