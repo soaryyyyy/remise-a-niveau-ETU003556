@@ -38,7 +38,7 @@ Notez aussi lesquelles des trois limites de la séance 3 la séance 4 doit trait
 | 16h00 | 1 | Completer les trous, creer les methodes dans equipement |  |  |
 | 16h55 | 2 | chargeur automatique dans app/autoload.php, modifier index.php, tester avec essai.php |  |  |
 | 20h35 | 3 | classes Request, Controller, Router, contrôleurs Accueil, Equipement, Pret, modèle Pret, nouvelles routes, suppression de src et templates |  |  |
-|  | 4 |  |  |  |
+| 22h25 | 4 | test avec base temporaire, fonction verifier, 10 vérifications | DB_FILE défini deux fois | ajout condition dans config |
 |  | 5 |  |  |  |
 |  | 6 |  |  |  |
 
@@ -58,7 +58,7 @@ Notez aussi lesquelles des trois limites de la séance 3 la séance 4 doit trait
 
 **Partie 4 : quelles parties de l'application restent impossibles à tester ainsi, et pourquoi ?**
 
-> Réponse :
+> Réponse :  les contrôleurs, les vues et le routeur, car ils dépendent de la requête HTTP
 
 **Partie 5 : combien de fichiers la règle des 14 jours a-t-elle demandé de modifier, et lesquels ? Comment se compare l'effort avec celui de la séance 2 ?**
 
@@ -70,11 +70,12 @@ Notez aussi lesquelles des trois limites de la séance 3 la séance 4 doit trait
 
 | Test | Résultat observé | Conforme à l'attendu ? |
 | :---- | :---- | :---- |
-| Nombre de vérifications écrites et nombre réussies |  |  |
-| `grep -rn "Database" app/Controllers app/Views` |  |  |
-| \`grep \-rnE "echo | \<html | \<div" app/Models\` |
-| \`grep \-rnE "\$\_GET | \$\_POST" app/Models app/Views\` |  |
-| Routes de la séance 3 conservées (codes 200, 404, 405, 302\) |  |  |
+| Nombre de vérifications écrites et nombre réussies | 10 test, 10 ok | oui |
+| `grep -rn "Database" app/Controllers app/Views` | aucun résultat | oui |
+| `grep -rnE "echo\|<html\|<div" app/Models` | aucun résultat | oui |
+| `grep -rnE "\$_GET\|\$_POST" app/Models app/Views` | aucun résultat | oui |
+| Routes de la séance 3 conservées (codes 200, 404, 405, 302) | 200, 404, 405, 302 obtenus | oui |
+
 
 ---
 
@@ -108,6 +109,15 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 - **Réponse rejetée ou modifiée, avec la raison** :
 - **Vérification effectuée** : test des routes dans le navigateur
 - **Apprentissage** :  le router parcourt les routes, compare le chemin puis la méthode, et appelle le bon contrôleur, sinon il renvoie 404 ou 405.
+
+### Échange n° 3
+- **Partie / niveau** : Partie 4, niveau 2
+- **Essai seul avant le prompt (durée, résultat)** : fonction verifier() écrite avec l'affichage OK / ÉCHEC
+- **Prompt envoyé** : c'est quoi $message dans verifier(bool $condition, string $message) ? relis si ma fonction est ok
+- **Réponse retenue (résumé)** : $message décrit le test affiché, il faut compter les échecs avec global $echecs 
+- **Réponse rejetée ou modifiée, avec la raison** :
+- **Vérification effectuée** : test
+- **Apprentissag** : global permet de modifier dans une fonction une variable créée en dehors
 
 ### Échange n° 2
 
