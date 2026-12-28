@@ -37,7 +37,7 @@ Notez aussi lesquelles des trois limites de la séance 3 la séance 4 doit trait
 | :---- | :---- | :---- | :---- | :---- |
 | 16h00 | 1 | Completer les trous, creer les methodes dans equipement |  |  |
 | 16h55 | 2 | chargeur automatique dans app/autoload.php, modifier index.php, tester avec essai.php |  |  |
-|  | 3 |  |  |  |
+| 20h35 | 3 | classes Request, Controller, Router, contrôleurs Accueil, Equipement, Pret, modèle Pret, nouvelles routes, suppression de src et templates |  |  |
 |  | 4 |  |  |  |
 |  | 5 |  |  |  |
 |  | 6 |  |  |  |
@@ -54,7 +54,7 @@ Notez aussi lesquelles des trois limites de la séance 3 la séance 4 doit trait
 
 **Partie 3 : pourquoi la méthode `erreur()` du contrôleur de base est-elle publique ? Que gagne-t-on à regrouper la validation dans le modèle ?**
 
-> Réponse :
+> Réponse : erreur() est publique car le routeur l appelle hors de sa classe. regrouper la validation dans le modèle permet de la réutiliser et de la tester sans formulaire.
 
 **Partie 4 : quelles parties de l'application restent impossibles à tester ainsi, et pourquoi ?**
 
@@ -99,6 +99,15 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 - **Réponse rejetée ou modifiée, avec la raison** :  
 - **Vérification effectuée (documentation, test, relecture du code)** :  ls -R seance-04
 - **Apprentissage (une phrase, avec vos mots)** :
+
+### Échange n° 2
+- **Partie / niveau** : Partie 3, niveau 2
+- **Essai seul avant le prompt (durée, résultat)** : pas d'idée de départ pour le Router
+- **Prompt envoyé** : je n ai aucune idee de comment faire router, donne-moi le squelette 
+- **Réponse retenue (résumé)** : explication de router + squelette
+- **Réponse rejetée ou modifiée, avec la raison** :
+- **Vérification effectuée** : test des routes dans le navigateur
+- **Apprentissage** :  le router parcourt les routes, compare le chemin puis la méthode, et appelle le bon contrôleur, sinon il renvoie 404 ou 405.
 
 ### Échange n° 2
 
