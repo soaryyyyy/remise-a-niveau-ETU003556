@@ -36,7 +36,7 @@ Notez aussi lesquelles des trois limites de la séance 3 la séance 4 doit trait
 | Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
 | :---- | :---- | :---- | :---- | :---- |
 | 16h00 | 1 | Completer les trous, creer les methodes dans equipement |  |  |
-|  | 2 |  |  |  |
+| 16h55 | 2 | chargeur automatique dans app/autoload.php, modifier index.php, tester avec essai.php |  |  |
 |  | 3 |  |  |  |
 |  | 4 |  |  |  |
 |  | 5 |  |  |  |
@@ -50,7 +50,7 @@ Notez aussi lesquelles des trois limites de la séance 3 la séance 4 doit trait
 
 **Partie 2 : quand PHP appelle-t-il la fonction du chargeur ? Que se passe-t-il si le nom du fichier ne correspond pas au nom de la classe ?**
 
-> Réponse :
+> Réponse : quand on utilise une classe qui n est pas encore chargée : que le contenu n a pas encore ete lue .si ca ne correspond pas le fichier n est pas trouvé et on a une erreur « Class not found ».
 
 **Partie 3 : pourquoi la méthode `erreur()` du contrôleur de base est-elle publique ? Que gagne-t-on à regrouper la validation dans le modèle ?**
 
