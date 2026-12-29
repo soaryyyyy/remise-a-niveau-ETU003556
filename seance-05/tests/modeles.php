@@ -3,7 +3,7 @@
 define('DB_FILE', __DIR__ . '/../data/test.sqlite');
 
 require __DIR__ . '/../config/config.php';
-require __DIR__ . '/../app/autoload.php';
+require __DIR__ . '/../vendor/autoload.php';
 use App\Models\Equipement;
 use App\Models\Pret;
 
