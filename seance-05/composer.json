@@ -1,0 +1,12 @@
+{
+    "name": "etu/pret-materiel",
+    "authors": [
+        {
+            "name": "soaryyyy",
+            "email": "149306561+soaryyyyy@users.noreply.github.com"
+        }
+    ],
+    "require": {
+        "flightphp/core": "^3.19"
+    }
+}
